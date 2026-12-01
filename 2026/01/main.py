@@ -14,7 +14,7 @@ def main():
     # print(puzzle_input)
 
     print(f'Part1: {part1(puzzle_input)}')
-    print(f'Part2: {part2()}')
+    print(f'Part2: {part2(puzzle_input)}')
 
 
 def part1(puzzle):
@@ -27,8 +27,14 @@ def part1(puzzle):
     return numbers[0]['number'] * numbers[1]['number'] * numbers[2]['number']
 
 
-def part2():
-    return 0
+def part2(puzzle):
+    numbers = count_numbers(puzzle)
+
+    # sort list by highest amount first
+    numbers.sort(key=lambda x: x['count'], reverse=False)
+    # print(numbers)
+
+    return numbers[0]['number'] * numbers[1]['number'] * numbers[2]['number']
 
 
 def count_numbers(puzzle):

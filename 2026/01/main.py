@@ -28,7 +28,7 @@ def part1(puzzle):
 def part2(puzzle):
     numbers = count_numbers(puzzle)
 
-    # sort list by highest amount first
+    # sort list by lowest amount first
     numbers.sort(key=lambda x: x['count'], reverse=False)
     # print(numbers)
 
@@ -36,11 +36,17 @@ def part2(puzzle):
 
 
 def count_numbers(puzzle):
+    """
+    First goes through the puzzle input and gets individual numbers, then counts the amount for each number
+    :param puzzle: raw puzzle input
+    :return: list of dictionaries, each containing a number and its count in the puzzle input
+    """
     numbers = []
     for number in puzzle:
         if number not in numbers:
             numbers.append(number)
 
+    # Replace each number in the numbers[] list with a dictionary including the number's count in the puzzle input
     for i in range(len(numbers)):
         count = puzzle.count(numbers[i])
         numbers[i] = {

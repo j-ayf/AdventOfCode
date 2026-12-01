@@ -1,5 +1,3 @@
-from itertools import count
-
 
 def get_input():
     with open('puzzleInput.txt', 'r') as f:

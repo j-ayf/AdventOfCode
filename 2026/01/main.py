@@ -1,0 +1,50 @@
+from itertools import count
+
+
+def get_input():
+    with open('puzzleInput.txt', 'r') as f:
+        lines = f.read().rstrip().split('\n')
+        # turn strings to ints
+        lines = list(map(int, lines))
+    return lines
+
+
+def main():
+    puzzle_input = get_input()
+    # print(puzzle_input)
+
+    print(f'Part1: {part1(puzzle_input)}')
+    print(f'Part2: {part2()}')
+
+
+def part1(puzzle):
+    numbers = count_numbers(puzzle)
+
+    # sort list by highest amount first
+    numbers.sort(key=lambda x: x['count'], reverse=True)
+    # print(numbers)
+
+    return numbers[0]['number'] * numbers[1]['number'] * numbers[2]['number']
+
+
+def part2():
+    return 0
+
+
+def count_numbers(puzzle):
+    numbers = []
+    for number in puzzle:
+        if number not in numbers:
+            numbers.append(number)
+
+    for i in range(len(numbers)):
+        count = puzzle.count(numbers[i])
+        numbers[i] = {
+            'number': numbers[i],
+            'count': count
+        }
+    return numbers
+
+
+if __name__ == '__main__':
+    main()

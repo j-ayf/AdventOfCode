@@ -2,8 +2,6 @@
 def get_input():
     with open('puzzleInput.txt', 'r') as f:
         lines = f.read().rstrip().split('\n')
-        # turn strings to ints
-        # lines = list(map(int, lines))
     return lines
 
 
@@ -16,7 +14,23 @@ def main():
 
 
 def part1(puzzle):
-    return 0
+    sum_squares = 0
+    for line_i in range(len(puzzle)):
+        puzzle_line = puzzle[line_i]
+        for i_top_left in range(len(puzzle_line)):
+            if puzzle_line[i_top_left] == '#':
+
+                for i_top_right in range(i_top_left + 1, len(puzzle)):
+                    if puzzle_line[i_top_right] == '#':
+                        side_length = i_top_right - i_top_left
+                        i_bottom = line_i + side_length
+                        try:
+                            if puzzle[i_bottom][i_top_left] == '#' and puzzle[i_bottom][i_top_right] == '#':
+                                sum_squares += 1
+                        except IndexError:
+                            continue
+
+    return sum_squares
 
 
 def part2(puzzle):

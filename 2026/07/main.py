@@ -8,7 +8,7 @@ def get_input():
 
 
 class Coordinate:
-    def __init__(self, name, x: int=None, y: int=None, between: list = None, from_coord: list = None):
+    def __init__(self, name, x=None, y=None, between=None, from_coord=None):
         self.name = name
         self.x = x
         self.y = y
@@ -26,7 +26,6 @@ class Coordinate:
 
 def main():
     puzzle_input = get_input()
-    print(puzzle_input)  # todo: remove
     global all_coords
     all_coords = start_get_all_coords(puzzle_input)
     known_coords = start_get_known_coords()
@@ -34,11 +33,9 @@ def main():
     print(f'Part1: {part1(known_coords)}')
     print(f'Part2: {part2(puzzle_input)}')
 
-    print(all_coords)
-    print(known_coords)
-
 
 def part1(known_coords):
+    shovel = None
     for entry in all_coords:
         if entry.name == 'SHOVEL':
             shovel = find_coord(entry, known_coords)
@@ -52,7 +49,6 @@ def part2(puzzle):
 
 def start_get_known_coords():
     known_coords = []
-    x = all_coords
     for coord in all_coords:
         if coord.x and coord.y:
             known_coords.append(coord)
@@ -114,9 +110,8 @@ def get_between(entry, known_coords):
         coord2 = find_coord(get_coord_obj(coord_name2), known_coords)
     else: coord2 = get_coord_obj(coord_name2)
 
-    # todo: debugging currently gets D as second coord instead of C
-    entry.x = (coord1.x + coord2.x) / 2
-    entry.y = (coord1.y + coord2.y) / 2
+    entry.x = int((coord1.x + coord2.x) / 2)
+    entry.y = int((coord1.y + coord2.y) / 2)
     known_coords.append(entry)
 
     return entry
@@ -126,7 +121,7 @@ def get_coord_obj(coord_name):
     for coord in all_coords:
         if coord_name == coord.name:
             return coord
-    return None
+    raise Exception('Missing coordinate')
 
 
 def get_from(entry: Coordinate, known_coords):
@@ -135,13 +130,14 @@ def get_from(entry: Coordinate, known_coords):
     from1, from2 = from_coords[0], from_coords[1]
     from_obj = get_coord_obj(from_name)
 
-    if is_known(from_name, known_coords):
-        entry.x = from1 + from_obj.x
-        entry.y = from2 + from_obj.y
-        known_coords.append(entry)
-        return entry
-    else:
-        return find_coord(from_obj, known_coords)
+    if not is_known(from_name, known_coords):
+        find_coord(from_obj, known_coords)
+    entry.x = from1 + from_obj.x
+    entry.y = from2 + from_obj.y
+    known_coords.append(entry)
+    return entry
+
+
 
 
 def clean_from(from1: str, from2: str):

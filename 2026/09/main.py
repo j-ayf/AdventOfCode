@@ -34,7 +34,7 @@ def part1(puzzle):
             possible_new_traces = 0
 
 
-    return 0
+    return calculate_print_length(puzzle)
 
 
 def part2(puzzle):
@@ -166,6 +166,33 @@ def is_down_connectable(puzzle, x, y):
         return False
     return True
 
+
+def calculate_print_length(puzzle):
+    microseconds = 0
+    for y in range(len(puzzle)):
+        for x in range(len(puzzle[y])):
+            if puzzle[y][x] not in ['#', '.']:
+                position_factor = y+1 + x*1000
+                microseconds += position_factor * get_shape_factor(puzzle[y][x])
+                pass
+
+    return microseconds
+
+def get_shape_factor(shape):
+    if shape == '|':
+        return 2
+    elif shape == '-':
+        return 3
+    elif shape == 'F':
+        return 5
+    elif shape == '7':
+        return 7
+    elif shape == 'L':
+        return 11
+    elif shape == 'J':
+        return 13
+    else:
+        raise Exception('Invalid shape')
 
 if __name__ == '__main__':
     main()
